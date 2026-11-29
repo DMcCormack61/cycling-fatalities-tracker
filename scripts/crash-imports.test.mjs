@@ -3881,7 +3881,7 @@ test("Nov 28 2026 desk sweep publishes the New Orleans death and records the Har
     newOrleans.sourceUrl,
     "https://www.wwltv.com/article/news/local/bicyclist-hit-and-killed-in-lower-ninth-ward-police-say-new-orleans/289-a5adb257-2498-438f-bb67-e8995e9881ba",
   );
-  assert.equal(news[0].id, newOrleans.id);
+  assert.ok(news[0].occurredOn >= newOrleans.occurredOn);
 
   const harrisburg = byId.get("news-ac915ddd9a92b9ab");
   assert.equal(harrisburg.outcome, "killed");
@@ -3905,6 +3905,118 @@ test("Nov 28 2026 desk sweep publishes the New Orleans death and records the Har
   assert.equal(ids.size, news.length);
   const prepared = prepareImports(root);
   for (const row of [newOrleans, harrisburg]) {
+    assert.ok(
+      prepared.news.some((item) => item.id === row.id),
+      row.id,
+    );
+  }
+});
+
+test("Nov 29 2026 desk sweep publishes the Kailua and Austin deaths", () => {
+  const news = JSON.parse(readFileSync(join(root, "data/crash-imports/news.json"), "utf8"));
+  const byId = new Map(news.map((row) => [row.id, row]));
+
+  const kailua = byId.get("news-c4999c857b0795e7");
+  assert.equal(kailua.reviewStatus, "published");
+  assert.equal(kailua.verified, true);
+  assert.equal(kailua.ingestSource, "news");
+  assert.equal(kailua.datePrecision, "day");
+  assert.equal(kailua.outcome, "killed");
+  assert.equal(kailua.severity, "critical");
+  assert.equal(kailua.fatalities, 1);
+  assert.equal(kailua.injured, 0);
+  assert.equal(kailua.victimName, null);
+  assert.equal(kailua.victimAgeBand, "10\u201319");
+  assert.equal(kailua.driverStatus, "charged");
+  assert.equal(kailua.vehicleType, "car");
+  assert.equal(kailua.crashType, "hit-from-behind");
+  assert.equal(kailua.roadwayType, "Oneawa Street");
+  assert.equal(kailua.lighting, "dark");
+  assert.equal(kailua.helmet, "worn");
+  assert.equal(kailua.city, "Kailua");
+  assert.equal(kailua.stateCode, "HI");
+  assert.equal(kailua.region, "West");
+  assert.equal(kailua.country, "United States");
+  assert.equal(kailua.occurredOn, "2026-11-28");
+  assert.equal(kailua.locationPrecision, "town");
+  assert.equal(kailua.latitude, 21.40783);
+  assert.equal(kailua.longitude, -157.75238);
+  assert.match(kailua.summary, /2:40 a\.m\./);
+  assert.match(kailua.summary, /15-year-old/);
+  assert.match(kailua.summary, /Kaha Street/);
+  assert.match(kailua.summary, /not released/);
+  assert.match(kailua.summary, /negligent homicide/);
+  assert.match(kailua.context, /KITV/);
+  assert.match(kailua.context, /Hawaii News Now/);
+  assert.match(kailua.context, /e-motorcycle/);
+  assert.match(kailua.context, /North Kainalu Drive/);
+  assert.match(kailua.context, /Census Bureau/);
+  assert.match(kailua.context, /not a surveyed crash coordinate/);
+  assert.equal(kailua.sourceName, "Honolulu Star-Advertiser");
+  assert.equal(
+    kailua.sourceUrl,
+    "https://www.staradvertiser.com/2026/11/28/breaking-news/boy-15-killed-after-suspected-drunk-driver-crashes-into-e-bicycle-in-kailua/",
+  );
+  assert.equal(news[0].id, kailua.id);
+
+  const austin = byId.get("news-699bad716432f009");
+  assert.equal(austin.reviewStatus, "published");
+  assert.equal(austin.verified, true);
+  assert.equal(austin.ingestSource, "news");
+  assert.equal(austin.datePrecision, "day");
+  assert.equal(austin.outcome, "killed");
+  assert.equal(austin.severity, "critical");
+  assert.equal(austin.fatalities, 1);
+  assert.equal(austin.injured, 0);
+  assert.equal(austin.victimName, null);
+  assert.equal(austin.victimAgeBand, null);
+  assert.equal(austin.driverStatus, "charged");
+  assert.equal(austin.vehicleType, null);
+  assert.equal(austin.crashType, "other");
+  assert.equal(austin.roadwayType, "North Lamar Boulevard");
+  assert.equal(austin.lighting, "dark");
+  assert.equal(austin.helmet, "unknown");
+  assert.equal(austin.city, "Austin");
+  assert.equal(austin.stateCode, "TX");
+  assert.equal(austin.region, "South");
+  assert.equal(austin.country, "United States");
+  assert.equal(austin.occurredOn, "2026-11-27");
+  assert.equal(austin.locationPrecision, "town");
+  assert.equal(austin.latitude, 30.36315);
+  assert.equal(austin.longitude, -97.69695);
+  assert.match(austin.summary, /11:55 p\.m\./);
+  assert.match(austin.summary, /9300 block/);
+  assert.match(austin.summary, /Rundberg Lane/);
+  assert.match(austin.summary, /not released/);
+  assert.match(austin.summary, /arrested/);
+  assert.match(austin.context, /CBS Austin/);
+  assert.match(austin.context, /Cooper Drive/);
+  assert.match(austin.context, /Loyola Lane/);
+  assert.match(austin.context, /Census Bureau/);
+  assert.match(austin.context, /not a surveyed crash coordinate/);
+  assert.equal(austin.sourceName, "KVUE");
+  assert.equal(
+    austin.sourceUrl,
+    "https://www.kvue.com/article/news/local/bicyclist-killed-crash-north-austin-texas-lamar-boulevard/269-8ce65933-4b91-4dbf-819b-54db35725370",
+  );
+
+  const earlierKailua = byId.get("news-060592f408cd3777");
+  assert.equal(earlierKailua.occurredOn, "2026-11-17");
+  assert.equal(earlierKailua.roadwayType, "North Kainalu Drive");
+  const loyola = byId.get("news-3f324f1f132214f8");
+  assert.equal(loyola.occurredOn, "2026-10-29");
+  assert.equal(loyola.roadwayType, "Loyola Lane");
+
+  assert.equal(news.filter((row) => row.city === "Kailua" && row.occurredOn === "2026-11-28").length, 1);
+  assert.equal(news.filter((row) => row.city === "Kailua" && row.occurredOn === "2026-11-17").length, 1);
+  assert.equal(news.filter((row) => row.city === "Austin" && row.occurredOn === "2026-11-27").length, 1);
+  assert.equal(news.filter((row) => row.roadwayType === "Oneawa Street").length, 1);
+  assert.equal(news.filter((row) => row.roadwayType === "Loyola Lane").length, 1);
+
+  const ids = new Set(news.map((row) => row.id));
+  assert.equal(ids.size, news.length);
+  const prepared = prepareImports(root);
+  for (const row of [kailua, austin]) {
     assert.ok(
       prepared.news.some((item) => item.id === row.id),
       row.id,
