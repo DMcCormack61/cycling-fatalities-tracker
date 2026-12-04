@@ -4726,7 +4726,7 @@ test("Dec 3 2026 desk sweep publishes the new bicycle crashes and records the Hi
   assert.equal(phoenix.sourceName, "KTAR");
 
   const poinciana = byId.get("news-0d7d6a0f409925bb");
-  assert.equal(news[0].id, poinciana.id);
+  assert.ok(news[0].occurredOn >= poinciana.occurredOn);
   assert.equal(poinciana.reviewStatus, "published");
   assert.equal(poinciana.verified, true);
   assert.equal(poinciana.outcome, "serious_injury");
@@ -4888,6 +4888,192 @@ test("Dec 3 2026 desk sweep publishes the new bicycle crashes and records the Hi
   assert.equal(ids.size, news.length);
   const prepared = prepareImports(root);
   for (const row of [...publishedRows, hilo]) {
+    assert.ok(
+      prepared.news.some((item) => item.id === row.id),
+      row.id,
+    );
+  }
+});
+
+test("Dec 4 2026 desk sweep publishes the new bicycle crashes and queues the unconfirmed ones", () => {
+  const news = JSON.parse(readFileSync(join(root, "data/crash-imports/news.json"), "utf8"));
+  const byId = new Map(news.map((row) => [row.id, row]));
+
+  const stPaul = byId.get("news-8114b8b1a8ee5ce7");
+  assert.equal(stPaul.reviewStatus, "published");
+  assert.equal(stPaul.verified, true);
+  assert.equal(stPaul.ingestSource, "news");
+  assert.equal(stPaul.datePrecision, "day");
+  assert.equal(stPaul.outcome, "killed");
+  assert.equal(stPaul.severity, "critical");
+  assert.equal(stPaul.fatalities, 1);
+  assert.equal(stPaul.injured, 0);
+  assert.equal(stPaul.victimName, null);
+  assert.equal(stPaul.victimAgeBand, null);
+  assert.equal(stPaul.driverStatus, "at_scene");
+  assert.equal(stPaul.vehicleType, "semitrailer");
+  assert.equal(stPaul.crashType, "other");
+  assert.equal(stPaul.roadwayType, "East Arlington Avenue");
+  assert.equal(stPaul.lighting, "daylight");
+  assert.equal(stPaul.city, "St. Paul");
+  assert.equal(stPaul.stateCode, "MN");
+  assert.equal(stPaul.region, "Midwest");
+  assert.equal(stPaul.occurredOn, "2026-12-02");
+  assert.equal(stPaul.latitude, 44.98451);
+  assert.equal(stPaul.longitude, -93.09634);
+  assert.equal(stPaul.locationPrecision, "town");
+  assert.match(stPaul.summary, /4:18 p\.m\./);
+  assert.match(stPaul.summary, /Regions Hospital/);
+  assert.match(stPaul.summary, /not released/);
+  assert.match(stPaul.context, /semi-truck/);
+  assert.match(stPaul.context, /4:15 p\.m\./);
+  assert.match(stPaul.context, /Census Bureau/);
+  assert.equal(stPaul.sourceName, "KARE 11");
+
+  const tunnel = byId.get("news-2b17c895dc398c93");
+  assert.equal(tunnel.reviewStatus, "published");
+  assert.equal(tunnel.verified, true);
+  assert.equal(tunnel.outcome, "serious_injury");
+  assert.equal(tunnel.severity, "low");
+  assert.equal(tunnel.fatalities, 0);
+  assert.equal(tunnel.injured, 1);
+  assert.equal(tunnel.victimName, null);
+  assert.equal(tunnel.driverStatus, "unknown");
+  assert.equal(tunnel.vehicleType, "EMS vehicle");
+  assert.equal(tunnel.roadwayType, "12th Street Tunnel");
+  assert.equal(tunnel.lighting, "daylight");
+  assert.equal(tunnel.city, "Washington");
+  assert.equal(tunnel.stateCode, "DC");
+  assert.equal(tunnel.region, "South");
+  assert.equal(tunnel.occurredOn, "2026-12-02");
+  assert.equal(tunnel.latitude, null);
+  assert.equal(tunnel.longitude, null);
+  assert.match(tunnel.summary, /9:50 a\.m\./);
+  assert.match(tunnel.summary, /non-life-threatening/);
+  assert.match(tunnel.summary, /Park Police/);
+  assert.match(tunnel.context, /no pin/);
+  assert.match(tunnel.context, /serious_injury/);
+  assert.equal(tunnel.sourceName, "DC News Now");
+
+  const stuart = byId.get("news-b8a3989e12dc728a");
+  assert.equal(stuart.reviewStatus, "published");
+  assert.equal(stuart.verified, true);
+  assert.equal(stuart.outcome, "serious_injury");
+  assert.equal(stuart.severity, "low");
+  assert.equal(stuart.fatalities, 0);
+  assert.equal(stuart.injured, 1);
+  assert.equal(stuart.victimName, null);
+  assert.equal(stuart.victimAgeBand, "10\u201319");
+  assert.equal(stuart.driverStatus, "fled");
+  assert.equal(stuart.vehicleType, "pickup");
+  assert.equal(stuart.crashType, "hit-and-run");
+  assert.equal(stuart.roadwayType, "Kanner Highway");
+  assert.equal(stuart.lighting, "daylight");
+  assert.equal(stuart.city, "Stuart");
+  assert.equal(stuart.stateCode, "FL");
+  assert.equal(stuart.region, "South");
+  assert.equal(stuart.occurredOn, "2026-11-30");
+  assert.equal(stuart.latitude, null);
+  assert.match(stuart.summary, /8 a\.m\./);
+  assert.match(stuart.summary, /15-year-old/);
+  assert.match(stuart.summary, /sidewalk/);
+  assert.match(stuart.summary, /not released/);
+  assert.match(stuart.context, /Dec\. 3/);
+  assert.match(stuart.context, /no pin/);
+  assert.equal(stuart.sourceName, "WPBF");
+
+  const newark = byId.get("news-21dbe05c3cdd356d");
+  assert.equal(news[0].id, newark.id);
+  assert.equal(newark.reviewStatus, "published");
+  assert.equal(newark.verified, true);
+  assert.equal(newark.outcome, "serious_injury");
+  assert.equal(newark.severity, "low");
+  assert.equal(newark.fatalities, 0);
+  assert.equal(newark.injured, 2);
+  assert.equal(newark.victimName, null);
+  assert.equal(newark.driverStatus, "unknown");
+  assert.equal(newark.vehicleType, null);
+  assert.equal(newark.roadwayType, "South 19th Street");
+  assert.equal(newark.lighting, "dark");
+  assert.equal(newark.city, "Newark");
+  assert.equal(newark.stateCode, "NJ");
+  assert.equal(newark.region, "Northeast");
+  assert.equal(newark.occurredOn, "2026-12-04");
+  assert.equal(newark.latitude, 40.73403);
+  assert.equal(newark.longitude, -74.21196);
+  assert.equal(newark.locationPrecision, "town");
+  assert.match(newark.summary, /shortly after midnight/);
+  assert.match(newark.summary, /non-life-threatening/);
+  assert.match(newark.summary, /not released/);
+  assert.match(newark.context, /Only one outlet/);
+  assert.match(newark.context, /South Munn Avenue/);
+  assert.match(newark.context, /Census Bureau/);
+  assert.equal(newark.sourceName, "RLS Media");
+
+  const fallbrook = byId.get("news-dccee14a8f020646");
+  assert.equal(fallbrook.reviewStatus, "pending");
+  assert.equal(fallbrook.verified, false);
+  assert.equal(fallbrook.outcome, "serious_injury");
+  assert.equal(fallbrook.severity, "high");
+  assert.equal(fallbrook.fatalities, 0);
+  assert.equal(fallbrook.injured, 1);
+  assert.equal(fallbrook.victimName, null);
+  assert.equal(fallbrook.helmet, "worn");
+  assert.equal(fallbrook.roadwayType, "East Fallbrook Street");
+  assert.equal(fallbrook.city, "Fallbrook");
+  assert.equal(fallbrook.stateCode, "CA");
+  assert.equal(fallbrook.region, "West");
+  assert.equal(fallbrook.occurredOn, "2026-12-02");
+  assert.equal(fallbrook.datePrecision, "day");
+  assert.equal(fallbrook.latitude, 33.37648);
+  assert.equal(fallbrook.longitude, -117.24518);
+  assert.match(fallbrook.summary, /8:12 a\.m\./);
+  assert.match(fallbrook.summary, /bicycle or an e-bike/);
+  assert.match(fallbrook.context, /^Pending because no injury is confirmed/);
+  assert.match(fallbrook.context, /Census Bureau/);
+  assert.equal(fallbrook.sourceName, "Village News");
+
+  const honolulu = byId.get("news-75e3b644776e0df0");
+  assert.equal(honolulu.reviewStatus, "pending");
+  assert.equal(honolulu.verified, false);
+  assert.equal(honolulu.outcome, "serious_injury");
+  assert.equal(honolulu.severity, "high");
+  assert.equal(honolulu.fatalities, 0);
+  assert.equal(honolulu.injured, 1);
+  assert.equal(honolulu.victimName, null);
+  assert.equal(honolulu.driverStatus, "fled");
+  assert.equal(honolulu.crashType, "hit-and-run");
+  assert.equal(honolulu.roadwayType, "North School Street");
+  assert.equal(honolulu.city, "Honolulu");
+  assert.equal(honolulu.stateCode, "HI");
+  assert.equal(honolulu.region, "West");
+  assert.equal(honolulu.occurredOn, "2026-12-02");
+  assert.equal(honolulu.datePrecision, "published");
+  assert.equal(honolulu.latitude, null);
+  assert.match(honolulu.summary, /\$1,000/);
+  assert.match(honolulu.context, /^Pending because the exact crash date/);
+  assert.match(honolulu.context, /Star-Advertiser/);
+  assert.match(honolulu.context, /no pin/);
+  assert.equal(honolulu.sourceName, "KITV");
+
+  const publishedRows = [stPaul, tunnel, stuart, newark];
+  assert.equal(publishedRows.filter((row) => row.outcome === "killed").length, 1);
+  assert.equal(publishedRows.filter((row) => row.outcome === "serious_injury").length, 3);
+  assert.ok(publishedRows.every((row) => row.verified === true && row.reviewStatus === "published"));
+  assert.equal(news.filter((row) => row.city === "St. Paul" && row.occurredOn === "2026-12-02").length, 1);
+  assert.equal(news.filter((row) => row.city === "Stuart" && row.occurredOn === "2026-11-30").length, 1);
+  assert.equal(news.filter((row) => row.city === "Newark" && row.occurredOn === "2026-12-04").length, 1);
+  assert.equal(news.filter((row) => row.city === "Fallbrook").length, 1);
+  assert.equal(
+    news.filter((row) => row.city === "Washington" && row.stateCode === "DC" && row.occurredOn === "2026-12-02").length,
+    1,
+  );
+  assert.equal(news.filter((row) => row.city === "Honolulu" && row.roadwayType === "North School Street").length, 1);
+
+  const ids = new Set(news.map((row) => row.id));
+  assert.equal(ids.size, news.length);
+  const prepared = prepareImports(root);
+  for (const row of [...publishedRows, fallbrook, honolulu]) {
     assert.ok(
       prepared.news.some((item) => item.id === row.id),
       row.id,
