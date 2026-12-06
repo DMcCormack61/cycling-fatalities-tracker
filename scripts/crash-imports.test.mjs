@@ -4556,7 +4556,7 @@ test("Dec 2 2026 desk sweep publishes the new bicycle crashes and queues the Jer
   assert.equal(wekiva.vehicleType, "Hummer pickup");
   assert.equal(wekiva.roadwayType, "Wekiva Springs Road");
   assert.equal(wekiva.lighting, "daylight");
-  assert.equal(wekiva.city, "Wekiva Springs");
+  assert.equal(wekiva.city, "Longwood");
   assert.equal(wekiva.stateCode, "FL");
   assert.equal(wekiva.occurredOn, "2026-11-30");
   assert.equal(wekiva.latitude, null);
@@ -5233,7 +5233,7 @@ test("Dec 5 2026 desk sweep publishes confirmed crashes and queues the crash wit
   assert.equal(tremont.fatalities, 1);
   assert.equal(tremont.injured, 0);
   assert.equal(tremont.victimName, "Anthony Tremont");
-  assert.equal(tremont.city, "Wekiva Springs");
+  assert.equal(tremont.city, "Longwood");
   assert.equal(tremont.occurredOn, "2026-11-30");
   assert.match(tremont.summary, /Dec\. 3/);
   assert.match(tremont.context, /Longwood/);
@@ -5265,13 +5265,105 @@ test("Dec 5 2026 desk sweep publishes confirmed crashes and queues the crash wit
   assert.equal(news.filter((row) => row.city === "St. Paul" && row.occurredOn === "2026-12-02").length, 1);
   assert.equal(news.filter((row) => row.city === "Des Moines" && row.occurredOn === "2026-12-02").length, 1);
   assert.equal(news.filter((row) => row.city === "Des Moines" && row.occurredOn === "2026-12-04").length, 1);
-  assert.equal(news.filter((row) => row.city === "Wekiva Springs").length, 1);
+  assert.equal(news.filter((row) => row.city === "Longwood").length, 1);
+  assert.equal(news.filter((row) => row.city === "Wekiva Springs").length, 0);
   assert.ok(news[0].occurredOn >= "2026-12-04");
 
   const ids = new Set(news.map((row) => row.id));
   assert.equal(ids.size, news.length);
   const prepared = prepareImports(root);
   for (const row of [...publishedRows, euclid, wausau, tremont, stuart]) {
+    assert.ok(
+      prepared.news.some((item) => item.id === row.id),
+      row.id,
+    );
+  }
+});
+
+test("Dec 6 2026 desk sweep publishes the Owensboro injury and keeps the Longwood death as one row", () => {
+  const news = JSON.parse(readFileSync(join(root, "data/crash-imports/news.json"), "utf8"));
+  const byId = new Map(news.map((row) => [row.id, row]));
+
+  const owensboro = byId.get("news-ea143821b905436c");
+  assert.ok(news[0].occurredOn >= owensboro.occurredOn);
+  assert.equal(owensboro.reviewStatus, "published");
+  assert.equal(owensboro.verified, true);
+  assert.equal(owensboro.ingestSource, "news");
+  assert.equal(owensboro.datePrecision, "day");
+  assert.equal(owensboro.outcome, "serious_injury");
+  assert.equal(owensboro.severity, "high");
+  assert.equal(owensboro.fatalities, 0);
+  assert.equal(owensboro.injured, 1);
+  assert.equal(owensboro.victimName, null);
+  assert.equal(owensboro.victimAgeBand, null);
+  assert.equal(owensboro.driverStatus, "unknown");
+  assert.equal(owensboro.vehicleType, "car");
+  assert.equal(owensboro.crashType, "intersection");
+  assert.equal(owensboro.roadwayType, "Ford Avenue");
+  assert.equal(owensboro.lighting, "dark");
+  assert.equal(owensboro.helmet, "unknown");
+  assert.equal(owensboro.city, "Owensboro");
+  assert.equal(owensboro.stateCode, "KY");
+  assert.equal(owensboro.region, "South");
+  assert.equal(owensboro.occurredOn, "2026-12-04");
+  assert.equal(owensboro.latitude, 37.75233);
+  assert.equal(owensboro.longitude, -87.12676);
+  assert.equal(owensboro.locationPrecision, "town");
+  assert.match(owensboro.summary, /shortly after 9 p\.m\./);
+  assert.match(owensboro.summary, /e-bike/);
+  assert.match(owensboro.summary, /life-threatening/);
+  assert.match(owensboro.summary, /not released/);
+  assert.match(owensboro.summary, /South Griffith Avenue/);
+  assert.match(owensboro.context, /just before 9 p\.m\./);
+  assert.match(owensboro.context, /eastbound/);
+  assert.match(owensboro.context, /less reliable/);
+  assert.match(owensboro.context, /Census Bureau/);
+  assert.equal(owensboro.sourceName, "The Owensboro Times");
+  assert.equal(
+    owensboro.sourceUrl,
+    "https://www.owensborotimes.com/news/2026/12/opd-juvenile-suffers-life-threatening-injuries-in-e-bike-collision/",
+  );
+
+  const tremont = byId.get("news-943083dcd85b9a8c");
+  assert.equal(tremont.reviewStatus, "published");
+  assert.equal(tremont.verified, true);
+  assert.equal(tremont.outcome, "killed");
+  assert.equal(tremont.fatalities, 1);
+  assert.equal(tremont.injured, 0);
+  assert.equal(tremont.victimName, "Anthony Tremont");
+  assert.equal(tremont.victimAgeBand, "10\u201319");
+  assert.equal(tremont.helmet, "worn");
+  assert.equal(tremont.crashType, "intersection");
+  assert.equal(tremont.vehicleType, "Hummer pickup");
+  assert.equal(tremont.driverStatus, "at_scene");
+  assert.equal(tremont.city, "Longwood");
+  assert.equal(tremont.stateCode, "FL");
+  assert.equal(tremont.region, "South");
+  assert.equal(tremont.occurredOn, "2026-11-30");
+  assert.equal(tremont.latitude, null);
+  assert.equal(tremont.longitude, null);
+  assert.equal(tremont.locationPrecision, null);
+  assert.match(tremont.summary, /GoFundMe/);
+  assert.match(tremont.summary, /helmet/);
+  assert.match(tremont.context, /Dec\. 3/);
+  assert.match(tremont.context, /Sweetwater/);
+  assert.match(tremont.context, /Riverbend/);
+  assert.match(tremont.context, /no pin/);
+  assert.equal(tremont.sourceName, "WFTV");
+
+  assert.equal(news.filter((row) => row.victimName === "Anthony Tremont").length, 1);
+  assert.equal(news.filter((row) => row.city === "Longwood" && row.occurredOn === "2026-11-30").length, 1);
+  assert.equal(news.filter((row) => row.city === "Owensboro" && row.occurredOn === "2026-12-04").length, 1);
+  assert.equal(
+    news.filter((row) => row.stateCode === "FL" && row.occurredOn === "2026-11-30" && /Riverbend/.test(row.summary))
+      .length,
+    1,
+  );
+
+  const ids = new Set(news.map((row) => row.id));
+  assert.equal(ids.size, news.length);
+  const prepared = prepareImports(root);
+  for (const row of [owensboro, tremont]) {
     assert.ok(
       prepared.news.some((item) => item.id === row.id),
       row.id,
