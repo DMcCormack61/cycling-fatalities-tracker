@@ -2554,7 +2554,7 @@ test("Nov 20 2026 desk sweep publishes confirmed crashes and skips the non-cycli
   assert.equal(news.filter((row) => row.city === "Escondido" && row.occurredOn === "2026-10-02").length, 1);
   assert.equal(news.filter((row) => row.city === "Escondido").length, 1);
   assert.equal(news.filter((row) => row.city === "West Palm Beach" && row.occurredOn === "2026-11-11").length, 1);
-  assert.equal(news.filter((row) => row.city === "West Palm Beach").length, 1);
+  assert.equal(news.filter((row) => row.city === "West Palm Beach").length, 2);
   assert.equal(news.filter((row) => row.victimName === "Shawn Mitchell Bagley").length, 1);
   assert.equal(news.filter((row) => row.victimName === "Patrick Allen Turner").length, 1);
   assert.equal(news.filter((row) => row.city === "Holly Springs" && row.occurredOn === "2026-11-07").length, 1);
@@ -5364,6 +5364,229 @@ test("Dec 6 2026 desk sweep publishes the Owensboro injury and keeps the Longwoo
   assert.equal(ids.size, news.length);
   const prepared = prepareImports(root);
   for (const row of [owensboro, tremont]) {
+    assert.ok(
+      prepared.news.some((item) => item.id === row.id),
+      row.id,
+    );
+  }
+});
+
+test("Dec 7 2026 desk sweep publishes four bicycle crashes and queues the West Palm Beach train death", () => {
+  const news = JSON.parse(readFileSync(join(root, "data/crash-imports/news.json"), "utf8"));
+  const byId = new Map(news.map((row) => [row.id, row]));
+
+  const sanAntonio = byId.get("news-4d40c14929156a17");
+  assert.equal(news[0].id, sanAntonio.id);
+  assert.equal(sanAntonio.reviewStatus, "published");
+  assert.equal(sanAntonio.verified, true);
+  assert.equal(sanAntonio.ingestSource, "news");
+  assert.equal(sanAntonio.datePrecision, "day");
+  assert.equal(sanAntonio.outcome, "serious_injury");
+  assert.equal(sanAntonio.severity, "low");
+  assert.equal(sanAntonio.fatalities, 0);
+  assert.equal(sanAntonio.injured, 1);
+  assert.equal(sanAntonio.victimName, null);
+  assert.equal(sanAntonio.victimAgeBand, null);
+  assert.equal(sanAntonio.driverStatus, "at_scene");
+  assert.equal(sanAntonio.vehicleType, "truck");
+  assert.equal(sanAntonio.crashType, "other");
+  assert.equal(sanAntonio.roadwayType, "Huebner Road");
+  assert.equal(sanAntonio.lighting, "dark");
+  assert.equal(sanAntonio.city, "San Antonio");
+  assert.equal(sanAntonio.stateCode, "TX");
+  assert.equal(sanAntonio.region, "South");
+  assert.equal(sanAntonio.occurredOn, "2026-12-06");
+  assert.equal(sanAntonio.latitude, 29.54255);
+  assert.equal(sanAntonio.longitude, -98.58095);
+  assert.equal(sanAntonio.locationPrecision, "town");
+  assert.match(sanAntonio.summary, /around midnight/);
+  assert.match(sanAntonio.summary, /private driveway/);
+  assert.match(sanAntonio.summary, /non-life-threatening/);
+  assert.match(sanAntonio.summary, /not released/);
+  assert.match(sanAntonio.context, /12:28 a\.m\./);
+  assert.match(sanAntonio.context, /12:23 a\.m\./);
+  assert.match(sanAntonio.context, /Census Bureau/);
+  assert.equal(sanAntonio.sourceName, "KSAT");
+  assert.equal(
+    sanAntonio.sourceUrl,
+    "https://www.ksat.com/news/local/2026/12/06/bicyclist-hospitalized-after-being-struck-pinned-under-truck-on-northwest-side-police-say/",
+  );
+
+  const santaBarbara = byId.get("news-5b2e7d5964082b1c");
+  assert.equal(news[1].id, santaBarbara.id);
+  assert.equal(santaBarbara.reviewStatus, "published");
+  assert.equal(santaBarbara.verified, true);
+  assert.equal(santaBarbara.outcome, "serious_injury");
+  assert.equal(santaBarbara.severity, "critical");
+  assert.equal(santaBarbara.fatalities, 0);
+  assert.equal(santaBarbara.injured, 1);
+  assert.equal(santaBarbara.victimName, null);
+  assert.equal(santaBarbara.driverStatus, "at_scene");
+  assert.equal(santaBarbara.vehicleType, "car");
+  assert.equal(santaBarbara.crashType, "intersection");
+  assert.equal(santaBarbara.roadwayType, "West Mission Street");
+  assert.equal(santaBarbara.lighting, "daylight");
+  assert.equal(santaBarbara.city, "Santa Barbara");
+  assert.equal(santaBarbara.stateCode, "CA");
+  assert.equal(santaBarbara.region, "West");
+  assert.equal(santaBarbara.occurredOn, "2026-12-06");
+  assert.equal(santaBarbara.latitude, 34.42338);
+  assert.equal(santaBarbara.longitude, -119.72246);
+  assert.equal(santaBarbara.locationPrecision, "town");
+  assert.match(santaBarbara.summary, /2:15 p\.m\./);
+  assert.match(santaBarbara.summary, /e-bike/);
+  assert.match(santaBarbara.summary, /CPR/);
+  assert.match(santaBarbara.summary, /DUI is not suspected/);
+  assert.match(santaBarbara.summary, /not released/);
+  assert.match(santaBarbara.context, /adult male/);
+  assert.match(santaBarbara.context, /Census Bureau/);
+  assert.equal(santaBarbara.sourceName, "Noozhawk");
+  assert.equal(
+    santaBarbara.sourceUrl,
+    "https://www.noozhawk.com/bicyclist-critically-injured-in-collision-with-vehicle-on-santa-barbaras-westside/",
+  );
+
+  const gastonia = byId.get("news-e912cfaa9e2cbf88");
+  assert.equal(news[2].id, gastonia.id);
+  assert.equal(gastonia.reviewStatus, "published");
+  assert.equal(gastonia.verified, true);
+  assert.equal(gastonia.outcome, "killed");
+  assert.equal(gastonia.severity, "critical");
+  assert.equal(gastonia.fatalities, 1);
+  assert.equal(gastonia.injured, 0);
+  assert.equal(gastonia.victimName, "Courtney Shea Landers");
+  assert.equal(gastonia.victimAgeBand, "30\u201339");
+  assert.equal(gastonia.driverStatus, "unknown");
+  assert.equal(gastonia.vehicleType, "car");
+  assert.equal(gastonia.crashType, "intersection");
+  assert.equal(gastonia.roadwayType, "Bessemer City Road");
+  assert.equal(gastonia.lighting, "dark");
+  assert.equal(gastonia.city, "Gastonia");
+  assert.equal(gastonia.stateCode, "NC");
+  assert.equal(gastonia.region, "South");
+  assert.equal(gastonia.occurredOn, "2026-12-06");
+  assert.equal(gastonia.latitude, 35.27875);
+  assert.equal(gastonia.longitude, -81.23333);
+  assert.equal(gastonia.locationPrecision, "town");
+  assert.match(gastonia.summary, /6:30 p\.m\./);
+  assert.match(gastonia.summary, /passenger vehicle/);
+  assert.match(gastonia.summary, /Shannon Bradley Road/);
+  assert.match(gastonia.context, /Queen City News/);
+  assert.match(gastonia.context, /WSOC/);
+  assert.match(gastonia.context, /Census Bureau/);
+  assert.equal(gastonia.sourceName, "WCNC");
+  assert.equal(
+    gastonia.sourceUrl,
+    "https://www.wcnc.com/article/news/local/gastonia-police-investigating-deadly-crash-involving-bicyclist/275-91ed5b97-c6be-4d3a-adf7-62130772af3d",
+  );
+
+  const roswell = byId.get("news-01a26932301da7bd");
+  assert.equal(news[3].id, roswell.id);
+  assert.equal(roswell.reviewStatus, "published");
+  assert.equal(roswell.verified, true);
+  assert.equal(roswell.outcome, "killed");
+  assert.equal(roswell.severity, "critical");
+  assert.equal(roswell.fatalities, 1);
+  assert.equal(roswell.injured, 0);
+  assert.equal(roswell.victimName, null);
+  assert.equal(roswell.victimAgeBand, "40\u201349");
+  assert.equal(roswell.driverStatus, "at_scene");
+  assert.equal(roswell.vehicleType, null);
+  assert.equal(roswell.crashType, "intersection");
+  assert.equal(roswell.roadwayType, "South Union Avenue");
+  assert.equal(roswell.lighting, "dusk");
+  assert.equal(roswell.city, "Roswell");
+  assert.equal(roswell.stateCode, "NM");
+  assert.equal(roswell.region, "West");
+  assert.equal(roswell.occurredOn, "2026-12-05");
+  assert.equal(roswell.latitude, 33.39197);
+  assert.equal(roswell.longitude, -104.53609);
+  assert.equal(roswell.locationPrecision, "town");
+  assert.match(roswell.summary, /5:15 p\.m\./);
+  assert.match(roswell.summary, /48-year-old/);
+  assert.match(roswell.summary, /not released/);
+  assert.match(roswell.context, /Only one outlet/);
+  assert.match(roswell.context, /Census Bureau/);
+  assert.equal(roswell.sourceName, "KRQE");
+  assert.equal(
+    roswell.sourceUrl,
+    "https://www.krqe.com/news/new-mexico/man-killed-in-vehicle-and-bicycle-crash-in-roswell-saturday-evening/",
+  );
+
+  const train = byId.get("news-27ae6a72d211a9fc");
+  assert.equal(news[4].id, train.id);
+  assert.equal(train.reviewStatus, "pending");
+  assert.equal(train.verified, false);
+  assert.equal(train.ingestSource, "news");
+  assert.equal(train.datePrecision, "day");
+  assert.equal(train.outcome, "killed");
+  assert.equal(train.severity, "critical");
+  assert.equal(train.fatalities, 1);
+  assert.equal(train.injured, 0);
+  assert.equal(train.victimName, null);
+  assert.equal(train.victimAgeBand, "10\u201319");
+  assert.equal(train.driverStatus, "unknown");
+  assert.equal(train.vehicleType, null);
+  assert.equal(train.crashType, "other");
+  assert.equal(train.roadwayType, "Palm Beach Lakes Boulevard");
+  assert.equal(train.lighting, "dark");
+  assert.equal(train.city, "West Palm Beach");
+  assert.equal(train.stateCode, "FL");
+  assert.equal(train.region, "South");
+  assert.equal(train.occurredOn, "2026-12-04");
+  assert.equal(train.latitude, 26.72468);
+  assert.equal(train.longitude, -80.06337);
+  assert.equal(train.locationPrecision, "town");
+  assert.match(train.summary, /7 p\.m\./);
+  assert.match(train.summary, /15-year-old/);
+  assert.match(train.summary, /Tri-Rail/);
+  assert.match(train.summary, /not released/);
+  assert.match(train.context, /^Pending because no motor vehicle was involved/);
+  assert.match(train.context, /Dec\. 4/);
+  assert.match(train.context, /Census Bureau/);
+  assert.equal(train.sourceName, "WPBF");
+  assert.equal(
+    train.sourceUrl,
+    "https://www.wpbf.com/article/boy-15-bike-fatally-struck-tri-rail-train-west-palm/74621790",
+  );
+
+  const publishedRows = [sanAntonio, santaBarbara, gastonia, roswell];
+  assert.equal(publishedRows.filter((row) => row.outcome === "killed").length, 2);
+  assert.equal(publishedRows.filter((row) => row.outcome === "serious_injury").length, 2);
+  assert.ok(
+    publishedRows.every((row) => row.verified === true && row.reviewStatus === "published"),
+  );
+  assert.equal(news.filter((row) => row.victimName === "Courtney Shea Landers").length, 1);
+  assert.equal(news.filter((row) => row.city === "Gastonia").length, 1);
+  assert.equal(news.filter((row) => row.city === "Roswell" && row.stateCode === "NM").length, 1);
+  assert.equal(
+    news.filter((row) => row.city === "San Antonio" && row.roadwayType === "Huebner Road").length,
+    1,
+  );
+  assert.equal(
+    news.filter((row) => row.city === "Santa Barbara" && row.occurredOn === "2026-12-06").length,
+    1,
+  );
+  assert.equal(
+    news.filter((row) => row.city === "Santa Barbara" && row.occurredOn === "2026-11-22").length,
+    1,
+  );
+  assert.equal(
+    news.filter((row) => row.city === "West Palm Beach" && row.occurredOn === "2026-12-04").length,
+    1,
+  );
+  assert.equal(
+    news.filter((row) => row.city === "West Palm Beach" && row.occurredOn === "2026-11-11").length,
+    1,
+  );
+  assert.equal(byId.get("news-437fb008d485f68f").reviewStatus, "pending");
+  assert.equal(byId.get("news-1a9196140f7ee720").reviewStatus, "published");
+  assert.equal(news[5].id, "news-ea143821b905436c");
+
+  const ids = new Set(news.map((row) => row.id));
+  assert.equal(ids.size, news.length);
+  const prepared = prepareImports(root);
+  for (const row of [...publishedRows, train]) {
     assert.ok(
       prepared.news.some((item) => item.id === row.id),
       row.id,
