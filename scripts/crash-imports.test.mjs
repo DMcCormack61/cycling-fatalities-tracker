@@ -663,7 +663,7 @@ test("Nov 8 2026 desk sweep publishes confirmed crashes and queues the Tuttle Av
   assert.match(holly.summary, /Capital Cycling Club/);
   assert.equal(holly.latitude, 35.66183);
   assert.equal(holly.longitude, -78.77253);
-  assert.ok(news[0].occurredOn >= holly.occurredOn);
+  assert.ok(news[5].occurredOn >= holly.occurredOn);
 
   const gibsonton = byId.get("news-29e3e38ab745a5a8");
   assert.equal(gibsonton.reviewStatus, "published");
@@ -785,7 +785,7 @@ test("Nov 10 2026 desk sweep publishes confirmed crashes and queues the Chicago 
   assert.equal(katy.latitude, 29.83111);
   assert.equal(katy.longitude, -95.84019);
   assert.equal(katy.sourceName, "FOX 26 Houston");
-  assert.ok(news[0].occurredOn >= katy.occurredOn);
+  assert.ok(news[5].occurredOn >= katy.occurredOn);
 
   const gulf = byId.get("news-71ea297ef82a1825");
   assert.equal(gulf.reviewStatus, "published");
@@ -1052,7 +1052,7 @@ test("Nov 12 2026 desk sweep publishes confirmed crashes and queues the rest", (
   assert.match(taylorsville.context, /West Valley City/);
   assert.equal(taylorsville.latitude, 40.67973);
   assert.equal(taylorsville.longitude, -111.93825);
-  assert.ok(news[0].occurredOn >= taylorsville.occurredOn);
+  assert.ok(news[5].occurredOn >= taylorsville.occurredOn);
 
   const orion = byId.get("news-28ffd3360b1a22a3");
   assert.equal(orion.reviewStatus, "pending");
@@ -1358,7 +1358,7 @@ test("Nov 14 2026 desk sweep publishes confirmed crashes and queues the rest", (
   assert.match(hanover.context, /Luzerne|Lee Park/);
   assert.equal(hanover.latitude, 41.23242);
   assert.equal(hanover.longitude, -75.91771);
-  assert.ok(news[0].occurredOn >= hanover.occurredOn);
+  assert.ok(news[5].occurredOn >= hanover.occurredOn);
 
   const osage = byId.get("news-ca26afb67b64c393");
   assert.equal(osage.reviewStatus, "published");
@@ -1514,7 +1514,7 @@ test("Nov 15 2026 desk sweep publishes the Mobile hit-and-run and the New Brunsw
     ensor.sourceUrl,
     "https://www.fox10tv.com/2026/11/13/alea-driver-hit-killed-bicyclist-old-pascagoula-road-then-left-scene/",
   );
-  assert.ok(news[0].occurredOn >= "2026-11-13");
+  assert.ok(news[5].occurredOn >= "2026-11-13");
 
   const southerland = byId.get("news-aca788ed0c5a84c7");
   assert.equal(southerland.reviewStatus, "published");
@@ -1754,7 +1754,7 @@ test("Nov 17 2026 desk sweep publishes six injuries and queues the Riverside ext
     fallsChurch.sourceUrl,
     "https://www.arlnow.com/2026/11/16/breaking-bicyclist-struck-critically-injured-in-east-falls-church/",
   );
-  assert.ok(news[0].occurredOn >= fallsChurch.occurredOn);
+  assert.ok(news[5].occurredOn >= fallsChurch.occurredOn);
 
   const litchfield = byId.get("news-b18388dab5aaea06");
   assert.equal(litchfield.reviewStatus, "published");
@@ -1958,7 +1958,7 @@ test("Nov 18 2026 desk sweep records the East Falls Church death and publishes t
   assert.equal(vegas.longitude, -115.22551);
   assert.equal(vegas.locationPrecision, "town");
   assert.equal(vegas.sourceName, "KSNV");
-  assert.ok(news[0].occurredOn >= vegas.occurredOn);
+  assert.ok(news[5].occurredOn >= vegas.occurredOn);
 
   const kailua = byId.get("news-060592f408cd3777");
   assert.equal(kailua.reviewStatus, "published");
@@ -2154,7 +2154,7 @@ test("Nov 19 2026 desk sweep publishes confirmed crashes and queues the unclear 
   assert.equal(bay.longitude, -85.91992);
   assert.equal(bay.locationPrecision, "town");
   assert.equal(bay.sourceName, "WJHG");
-  assert.ok(news[0].occurredOn >= bay.occurredOn);
+  assert.ok(news[5].occurredOn >= bay.occurredOn);
   assert.equal(
     googleMapsSearchUrl({
       latitude: bay.latitude,
@@ -2601,7 +2601,7 @@ test("Nov 21 2026 desk sweep publishes confirmed crashes and queues the unverifi
   assert.equal(philadelphia.latitude, 39.92086);
   assert.equal(philadelphia.longitude, -75.19559);
   assert.equal(philadelphia.sourceName, "NBC10 Philadelphia");
-  assert.ok(news[0].occurredOn >= philadelphia.occurredOn);
+  assert.ok(news[5].occurredOn >= philadelphia.occurredOn);
 
   const bangor = byId.get("news-14d9ab14d137229a");
   assert.equal(bangor.reviewStatus, "published");
@@ -2813,7 +2813,7 @@ test("Nov 22 2026 desk sweep publishes confirmed crashes and queues the unverifi
   assert.equal(westchester.latitude, 33.94182);
   assert.equal(westchester.longitude, -118.4264);
   assert.equal(westchester.sourceName, "Los Angeles Fire Department");
-  assert.ok(news[0].occurredOn >= westchester.occurredOn);
+  assert.ok(news[5].occurredOn >= westchester.occurredOn);
 
   const thomas = byId.get("news-9594486ac54e4b77");
   assert.equal(thomas.reviewStatus, "published");
@@ -3031,7 +3031,7 @@ test("Nov 23 2026 desk sweep publishes confirmed crashes and queues the incomple
   assert.equal(bentonville.latitude, 36.35764);
   assert.equal(bentonville.longitude, -94.24347);
   assert.equal(bentonville.sourceName, "Northwest Arkansas Democrat-Gazette");
-  assert.ok(news[0].occurredOn >= bentonville.occurredOn);
+  assert.ok(news[5].occurredOn >= bentonville.occurredOn);
 
   const levittown = byId.get("news-f53c495b37a2dc97");
   assert.equal(levittown.reviewStatus, "published");
@@ -3279,7 +3279,7 @@ test("Nov 24 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(missouri.latitude, null);
   assert.equal(missouri.longitude, null);
   assert.equal(missouri.sourceName, "KHOU");
-  assert.ok(news[0].occurredOn >= missouri.occurredOn);
+  assert.ok(news[5].occurredOn >= missouri.occurredOn);
 
   const brooksville = byId.get("news-2a6db617e5914332");
   assert.equal(brooksville.reviewStatus, "published");
@@ -3462,7 +3462,7 @@ test("Nov 25 2026 desk sweep publishes confirmed crashes and queues the incomple
   assert.equal(manhattan.latitude, 40.73975);
   assert.equal(manhattan.longitude, -74.00252);
   assert.equal(manhattan.sourceName, "New York Post");
-  assert.ok(news[0].occurredOn >= manhattan.occurredOn);
+  assert.ok(news[5].occurredOn >= manhattan.occurredOn);
 
   const fresno = byId.get("news-fa6fccdb7ea87a2a");
   assert.equal(fresno.reviewStatus, "published");
@@ -3716,7 +3716,7 @@ test("Nov 26 2026 desk sweep publishes confirmed crashes and keeps the incomplet
   assert.equal(waldorf.latitude, null);
   assert.equal(waldorf.longitude, null);
   assert.equal(waldorf.sourceName, "The BayNet");
-  assert.ok(news[0].occurredOn >= waldorf.occurredOn);
+  assert.ok(news[5].occurredOn >= waldorf.occurredOn);
 
   const citrus = byId.get("news-4c57407f8d3b2cce");
   assert.equal(citrus.reviewStatus, "published");
@@ -3885,7 +3885,7 @@ test("Nov 28 2026 desk sweep records the Harrisburg death, and the New Orleans f
     newOrleans.sourceUrl,
     "https://www.wwltv.com/article/news/local/bicyclist-hit-and-killed-in-lower-ninth-ward-police-say-new-orleans/289-a5adb257-2498-438f-bb67-e8995e9881ba",
   );
-  assert.ok(news[0].occurredOn >= newOrleans.occurredOn);
+  assert.ok(news[5].occurredOn >= newOrleans.occurredOn);
 
   const harrisburg = byId.get("news-ac915ddd9a92b9ab");
   assert.equal(harrisburg.outcome, "killed");
@@ -3961,7 +3961,7 @@ test("Nov 29 2026 desk sweep publishes the Kailua and Austin deaths", () => {
     kailua.sourceUrl,
     "https://www.staradvertiser.com/2026/11/28/breaking-news/boy-15-killed-after-suspected-drunk-driver-crashes-into-e-bicycle-in-kailua/",
   );
-  assert.ok(news[0].occurredOn >= kailua.occurredOn);
+  assert.ok(news[5].occurredOn >= kailua.occurredOn);
 
   const austin = byId.get("news-699bad716432f009");
   assert.equal(austin.reviewStatus, "published");
@@ -4176,7 +4176,7 @@ test("Nov 30 2026 desk sweep publishes confirmed crashes and queues the incomple
   assert.equal(palm.sourceName, "CBS12");
 
   const wausau = byId.get("news-280120d9d90d0ee8");
-  assert.ok(news[0].occurredOn >= wausau.occurredOn);
+  assert.ok(news[5].occurredOn >= wausau.occurredOn);
   assert.equal(wausau.reviewStatus, "published");
   assert.equal(wausau.verified, true);
   assert.equal(wausau.outcome, "serious_injury");
@@ -4499,7 +4499,7 @@ test("Dec 2 2026 desk sweep publishes the new bicycle crashes and queues the Jer
   assert.equal(sarasota.sourceName, "WTSP");
 
   const lexington = byId.get("news-14d28686f3a1db67");
-  assert.ok(news[0].occurredOn >= lexington.occurredOn);
+  assert.ok(news[5].occurredOn >= lexington.occurredOn);
   assert.equal(lexington.reviewStatus, "published");
   assert.equal(lexington.verified, true);
   assert.equal(lexington.outcome, "serious_injury");
@@ -4731,7 +4731,7 @@ test("Dec 3 2026 desk sweep publishes the new bicycle crashes and records the Hi
   assert.equal(phoenix.sourceName, "KTAR");
 
   const poinciana = byId.get("news-0d7d6a0f409925bb");
-  assert.ok(news[0].occurredOn >= poinciana.occurredOn);
+  assert.ok(news[5].occurredOn >= poinciana.occurredOn);
   assert.equal(poinciana.reviewStatus, "published");
   assert.equal(poinciana.verified, true);
   assert.equal(poinciana.outcome, "serious_injury");
@@ -4988,7 +4988,7 @@ test("Dec 4 2026 desk sweep publishes the new bicycle crashes and queues the unc
   assert.equal(stuart.sourceName, "WPBF");
 
   const newark = byId.get("news-21dbe05c3cdd356d");
-  assert.ok(news[0].occurredOn >= newark.occurredOn);
+  assert.ok(news[5].occurredOn >= newark.occurredOn);
   assert.equal(newark.reviewStatus, "published");
   assert.equal(newark.verified, true);
   assert.equal(newark.outcome, "serious_injury");
@@ -5268,7 +5268,7 @@ test("Dec 5 2026 desk sweep publishes confirmed crashes and queues the crash wit
   assert.equal(news.filter((row) => row.city === "Des Moines" && row.occurredOn === "2026-12-04").length, 1);
   assert.equal(news.filter((row) => row.city === "Longwood").length, 1);
   assert.equal(news.filter((row) => row.city === "Wekiva Springs").length, 0);
-  assert.ok(news[0].occurredOn >= "2026-12-04");
+  assert.ok(news[5].occurredOn >= "2026-12-04");
 
   const ids = new Set(news.map((row) => row.id));
   assert.equal(ids.size, news.length);
@@ -5286,7 +5286,7 @@ test("Dec 6 2026 desk sweep publishes the Owensboro injury and keeps the Longwoo
   const byId = new Map(news.map((row) => [row.id, row]));
 
   const owensboro = byId.get("news-ea143821b905436c");
-  assert.ok(news[0].occurredOn >= owensboro.occurredOn);
+  assert.ok(news[5].occurredOn >= owensboro.occurredOn);
   assert.equal(owensboro.reviewStatus, "published");
   assert.equal(owensboro.verified, true);
   assert.equal(owensboro.ingestSource, "news");
@@ -5377,7 +5377,7 @@ test("Dec 7 2026 desk sweep publishes four bicycle crashes and queues the West P
   const byId = new Map(news.map((row) => [row.id, row]));
 
   const sanAntonio = byId.get("news-4d40c14929156a17");
-  assert.equal(news[53].id, sanAntonio.id);
+  assert.equal(news[58].id, sanAntonio.id);
   assert.equal(sanAntonio.reviewStatus, "published");
   assert.equal(sanAntonio.verified, true);
   assert.equal(sanAntonio.ingestSource, "news");
@@ -5414,7 +5414,7 @@ test("Dec 7 2026 desk sweep publishes four bicycle crashes and queues the West P
   );
 
   const santaBarbara = byId.get("news-5b2e7d5964082b1c");
-  assert.equal(news[54].id, santaBarbara.id);
+  assert.equal(news[59].id, santaBarbara.id);
   assert.equal(santaBarbara.reviewStatus, "published");
   assert.equal(santaBarbara.verified, true);
   assert.equal(santaBarbara.outcome, "killed");
@@ -5451,7 +5451,7 @@ test("Dec 7 2026 desk sweep publishes four bicycle crashes and queues the West P
   );
 
   const gastonia = byId.get("news-e912cfaa9e2cbf88");
-  assert.equal(news[55].id, gastonia.id);
+  assert.equal(news[60].id, gastonia.id);
   assert.equal(gastonia.reviewStatus, "published");
   assert.equal(gastonia.verified, true);
   assert.equal(gastonia.outcome, "killed");
@@ -5485,7 +5485,7 @@ test("Dec 7 2026 desk sweep publishes four bicycle crashes and queues the West P
   );
 
   const roswell = byId.get("news-01a26932301da7bd");
-  assert.equal(news[56].id, roswell.id);
+  assert.equal(news[61].id, roswell.id);
   assert.equal(roswell.reviewStatus, "published");
   assert.equal(roswell.verified, true);
   assert.equal(roswell.outcome, "killed");
@@ -5519,7 +5519,7 @@ test("Dec 7 2026 desk sweep publishes four bicycle crashes and queues the West P
   );
 
   const train = byId.get("news-27ae6a72d211a9fc");
-  assert.equal(news[57].id, train.id);
+  assert.equal(news[62].id, train.id);
   assert.equal(train.reviewStatus, "pending");
   assert.equal(train.verified, false);
   assert.equal(train.ingestSource, "news");
@@ -5586,7 +5586,7 @@ test("Dec 7 2026 desk sweep publishes four bicycle crashes and queues the West P
   );
   assert.equal(byId.get("news-437fb008d485f68f").reviewStatus, "pending");
   assert.equal(byId.get("news-1a9196140f7ee720").reviewStatus, "published");
-  assert.equal(news[58].id, "news-ea143821b905436c");
+  assert.equal(news[63].id, "news-ea143821b905436c");
 
   const ids = new Set(news.map((row) => row.id));
   assert.equal(ids.size, news.length);
@@ -5604,7 +5604,7 @@ test("Dec 8 2026 desk sweep publishes twelve bicycle crashes and queues two unce
   const byId = new Map(news.map((row) => [row.id, row]));
 
   const jacksonville = byId.get("news-453d604dd28a9158");
-  assert.equal(news[39].id, jacksonville.id);
+  assert.equal(news[44].id, jacksonville.id);
   assert.equal(jacksonville.reviewStatus, "published");
   assert.equal(jacksonville.verified, true);
   assert.equal(jacksonville.outcome, "killed");
@@ -5627,7 +5627,7 @@ test("Dec 8 2026 desk sweep publishes twelve bicycle crashes and queues two unce
   assert.equal(jacksonville.sourceName, "News4JAX");
 
   const minter = byId.get("news-c444fa27b5ed7a37");
-  assert.equal(news[40].id, minter.id);
+  assert.equal(news[45].id, minter.id);
   assert.equal(minter.reviewStatus, "published");
   assert.equal(minter.verified, true);
   assert.equal(minter.outcome, "killed");
@@ -5800,7 +5800,7 @@ test("Dec 8 2026 desk sweep publishes twelve bicycle crashes and queues two unce
   assert.match(marquez.context, /5600 South Archer Avenue/);
 
   const bloomington = byId.get("news-c6c08ab6ef240340");
-  assert.equal(news[51].id, bloomington.id);
+  assert.equal(news[56].id, bloomington.id);
   assert.equal(bloomington.reviewStatus, "published");
   assert.equal(bloomington.verified, true);
   assert.equal(bloomington.victimName, "Landen D. Huffman");
@@ -5813,7 +5813,7 @@ test("Dec 8 2026 desk sweep publishes twelve bicycle crashes and queues two unce
   assert.match(bloomington.context, /OpenStreetMap town point/);
 
   const indianapolis = byId.get("news-dcbf6bdf212f568d");
-  assert.equal(news[52].id, indianapolis.id);
+  assert.equal(news[57].id, indianapolis.id);
   assert.equal(indianapolis.reviewStatus, "pending");
   assert.equal(indianapolis.verified, false);
   assert.equal(indianapolis.outcome, "serious_injury");
@@ -5855,7 +5855,7 @@ test("Dec 8 2026 desk sweep publishes twelve bicycle crashes and queues two unce
   assert.equal(news.filter((row) => /Keegan Grover/.test(JSON.stringify(row))).length, 0);
   assert.equal(byId.get("news-5b2e7d5964082b1c").outcome, "killed");
   assert.equal(byId.get("news-01a26932301da7bd").victimName, "Jeramy Scott Segura");
-  assert.equal(news.filter((row) => row.reviewStatus === "published").length, 246);
+  assert.equal(news.filter((row) => row.reviewStatus === "published").length, 251);
   assert.equal(news.filter((row) => row.reviewStatus === "pending").length, 60);
 
   const ids = new Set(news.map((row) => row.id));
@@ -5874,7 +5874,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   const byId = new Map(news.map((row) => [row.id, row]));
 
   const henderson = byId.get("news-93c7c308fb43ea7e");
-  assert.equal(news[24].id, henderson.id);
+  assert.equal(news[29].id, henderson.id);
   assert.equal(henderson.reviewStatus, "published");
   assert.equal(henderson.verified, true);
   assert.equal(henderson.outcome, "serious_injury");
@@ -5894,7 +5894,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.equal(henderson.sourceName, "KTNV");
 
   const virginiaBeach = byId.get("news-c67f614319c4a360");
-  assert.equal(news[25].id, virginiaBeach.id);
+  assert.equal(news[30].id, virginiaBeach.id);
   assert.equal(virginiaBeach.reviewStatus, "published");
   assert.equal(virginiaBeach.verified, true);
   assert.equal(virginiaBeach.outcome, "serious_injury");
@@ -5909,13 +5909,18 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.equal(virginiaBeach.sourceName, "WAVY");
 
   const milwaukee = byId.get("news-f467aadc81309e42");
-  assert.equal(news[26].id, milwaukee.id);
+  assert.equal(news[31].id, milwaukee.id);
   assert.equal(milwaukee.reviewStatus, "published");
   assert.equal(milwaukee.verified, true);
-  assert.equal(milwaukee.outcome, "serious_injury");
+  assert.equal(milwaukee.outcome, "killed");
+  assert.equal(milwaukee.fatalities, 1);
+  assert.equal(milwaukee.injured, 0);
+  assert.equal(milwaukee.victimName, "Gregory Avery");
   assert.equal(milwaukee.severity, "critical");
   assert.equal(milwaukee.victimAgeBand, "50\u201359");
-  assert.equal(milwaukee.driverStatus, "fled");
+  assert.equal(milwaukee.driverStatus, "charged");
+  assert.equal(milwaukee.vehicleType, "Toyota Tundra");
+  assert.match(milwaukee.summary, /Dec\. 9/);
   assert.equal(milwaukee.crashType, "hit-and-run");
   assert.equal(milwaukee.city, "Milwaukee");
   assert.equal(milwaukee.occurredOn, "2026-12-07");
@@ -5926,7 +5931,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.match(milwaukee.context, /Census Bureau/);
 
   const lawton = byId.get("news-9c701d86cb1caf09");
-  assert.equal(news[27].id, lawton.id);
+  assert.equal(news[32].id, lawton.id);
   assert.equal(lawton.reviewStatus, "published");
   assert.equal(lawton.verified, true);
   assert.equal(lawton.outcome, "serious_injury");
@@ -5942,7 +5947,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.equal(lawton.sourceName, "The Lawton Constitution");
 
   const upperAllen = byId.get("news-5a71de060e0081a9");
-  assert.equal(news[28].id, upperAllen.id);
+  assert.equal(news[33].id, upperAllen.id);
   assert.equal(upperAllen.reviewStatus, "published");
   assert.equal(upperAllen.verified, true);
   assert.equal(upperAllen.outcome, "serious_injury");
@@ -5960,7 +5965,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.equal(upperAllen.sourceName, "WGAL");
 
   const everett = byId.get("news-054d2602e8fb877b");
-  assert.equal(news[29].id, everett.id);
+  assert.equal(news[34].id, everett.id);
   assert.equal(everett.reviewStatus, "published");
   assert.equal(everett.verified, true);
   assert.equal(everett.outcome, "serious_injury");
@@ -5974,7 +5979,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.equal(everett.sourceName, "WHDH");
 
   const perez = byId.get("news-bbb955b20b0df56f");
-  assert.equal(news[30].id, perez.id);
+  assert.equal(news[35].id, perez.id);
   assert.equal(perez.reviewStatus, "published");
   assert.equal(perez.verified, true);
   assert.equal(perez.outcome, "killed");
@@ -5991,7 +5996,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.match(perez.context, /Census Bureau/);
 
   const lambeth = byId.get("news-85d362e09199e6f3");
-  assert.equal(news[31].id, lambeth.id);
+  assert.equal(news[36].id, lambeth.id);
   assert.equal(lambeth.reviewStatus, "published");
   assert.equal(lambeth.verified, true);
   assert.equal(lambeth.outcome, "killed");
@@ -6007,7 +6012,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.match(lambeth.context, /Perez Rodas/);
 
   const redding = byId.get("news-7149193b3558dfb4");
-  assert.equal(news[32].id, redding.id);
+  assert.equal(news[37].id, redding.id);
   assert.equal(redding.reviewStatus, "pending");
   assert.equal(redding.verified, false);
   assert.equal(redding.outcome, "serious_injury");
@@ -6020,7 +6025,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.match(redding.context, /Churn Creek Road/);
 
   const thatcher = byId.get("news-caa8e1572429d25b");
-  assert.equal(news[33].id, thatcher.id);
+  assert.equal(news[38].id, thatcher.id);
   assert.equal(thatcher.reviewStatus, "pending");
   assert.equal(thatcher.verified, false);
   assert.equal(thatcher.city, "Thatcher");
@@ -6032,7 +6037,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.match(thatcher.context, /OpenStreetMap town point/);
 
   const lancaster = byId.get("news-0bae45f7603d815a");
-  assert.equal(news[34].id, lancaster.id);
+  assert.equal(news[39].id, lancaster.id);
   assert.equal(lancaster.reviewStatus, "pending");
   assert.equal(lancaster.verified, false);
   assert.equal(lancaster.outcome, "serious_injury");
@@ -6048,7 +6053,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.match(lancaster.context, /^Pending because police described a motorized bike/);
 
   const poughkeepsie = byId.get("news-e84f9b6ad45441be");
-  assert.equal(news[35].id, poughkeepsie.id);
+  assert.equal(news[40].id, poughkeepsie.id);
   assert.equal(poughkeepsie.reviewStatus, "pending");
   assert.equal(poughkeepsie.verified, false);
   assert.equal(poughkeepsie.victimName, null);
@@ -6063,7 +6068,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.equal(poughkeepsie.sourceName, "CrimeRadar");
 
   const miami = byId.get("news-528b7874bf646d7a");
-  assert.equal(news[36].id, miami.id);
+  assert.equal(news[41].id, miami.id);
   assert.equal(miami.reviewStatus, "pending");
   assert.equal(miami.verified, false);
   assert.equal(miami.vehicleType, "pickup");
@@ -6075,7 +6080,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.match(miami.context, /11:42 UTC/);
 
   const valatie = byId.get("news-3a55bc7b84b6616e");
-  assert.equal(news[37].id, valatie.id);
+  assert.equal(news[42].id, valatie.id);
   assert.equal(valatie.reviewStatus, "pending");
   assert.equal(valatie.verified, false);
   assert.equal(valatie.vehicleType, "SUV");
@@ -6088,7 +6093,7 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.match(valatie.context, /Census Bureau/);
 
   const syracuse = byId.get("news-9855b38c75e308c3");
-  assert.equal(news[38].id, syracuse.id);
+  assert.equal(news[43].id, syracuse.id);
   assert.equal(syracuse.reviewStatus, "pending");
   assert.equal(syracuse.verified, false);
   assert.equal(syracuse.vehicleType, "pickup");
@@ -6136,9 +6141,9 @@ test("Dec 9 2026 desk sweep publishes confirmed crashes and queues the uncertain
   assert.equal(news.filter((row) => row.victimName === "Arael Perez Rodas").length, 1);
   assert.equal(news.filter((row) => row.victimName === "William Dean Lambeth").length, 1);
   assert.equal(news.filter((row) => row.victimName === "Landen D. Huffman").length, 1);
-  assert.equal(news.filter((row) => row.reviewStatus === "published").length, 246);
+  assert.equal(news.filter((row) => row.reviewStatus === "published").length, 251);
   assert.equal(news.filter((row) => row.reviewStatus === "pending").length, 60);
-  assert.equal(news.length, 306);
+  assert.equal(news.length, 311);
   const ids = new Set(news.map((row) => row.id));
   assert.equal(ids.size, news.length);
   const prepared = prepareImports(root);
@@ -6155,7 +6160,7 @@ test("Dec 10 2026 desk sweep publishes confirmed crashes and queues the San Clem
   const byId = new Map(news.map((row) => [row.id, row]));
 
   const gibsonton = byId.get("news-80458477f50df073");
-  assert.equal(news[19].id, gibsonton.id);
+  assert.equal(news[24].id, gibsonton.id);
   assert.equal(gibsonton.reviewStatus, "published");
   assert.equal(gibsonton.verified, true);
   assert.equal(gibsonton.outcome, "killed");
@@ -6191,7 +6196,7 @@ test("Dec 10 2026 desk sweep publishes confirmed crashes and queues the San Clem
   assert.notEqual(earlierGibsonton.id, gibsonton.id);
 
   const lincoln = byId.get("news-47b02696bec075e5");
-  assert.equal(news[20].id, lincoln.id);
+  assert.equal(news[25].id, lincoln.id);
   assert.equal(lincoln.reviewStatus, "published");
   assert.equal(lincoln.verified, true);
   assert.equal(lincoln.outcome, "serious_injury");
@@ -6216,7 +6221,7 @@ test("Dec 10 2026 desk sweep publishes confirmed crashes and queues the San Clem
   assert.equal(lincoln.sourceName, "KLIN");
 
   const princeton = byId.get("news-baf6ef3a57341d1f");
-  assert.equal(news[21].id, princeton.id);
+  assert.equal(news[26].id, princeton.id);
   assert.equal(princeton.reviewStatus, "published");
   assert.equal(princeton.verified, true);
   assert.equal(princeton.outcome, "serious_injury");
@@ -6239,7 +6244,7 @@ test("Dec 10 2026 desk sweep publishes confirmed crashes and queues the San Clem
   assert.equal(princeton.sourceName, "WFIE");
 
   const rojas = byId.get("news-4ed31fbf35d5fe98");
-  assert.equal(news[22].id, rojas.id);
+  assert.equal(news[27].id, rojas.id);
   assert.equal(rojas.reviewStatus, "published");
   assert.equal(rojas.verified, true);
   assert.equal(rojas.outcome, "killed");
@@ -6272,7 +6277,7 @@ test("Dec 10 2026 desk sweep publishes confirmed crashes and queues the San Clem
   );
 
   const sanClemente = byId.get("news-af5679488fc2f0c7");
-  assert.equal(news[23].id, sanClemente.id);
+  assert.equal(news[28].id, sanClemente.id);
   assert.equal(sanClemente.reviewStatus, "pending");
   assert.equal(sanClemente.verified, false);
   assert.equal(sanClemente.outcome, "serious_injury");
@@ -6299,9 +6304,9 @@ test("Dec 10 2026 desk sweep publishes confirmed crashes and queues the San Clem
   assert.equal(filed.filter((row) => row.reviewStatus === "pending").length, 1);
   assert.ok(filed.every((row) => row.ingestSource === "news" && row.datePrecision === "day"));
   assert.ok(filed.every((row) => row.locationPrecision === "town"));
-  assert.equal(news.filter((row) => row.reviewStatus === "published").length, 246);
+  assert.equal(news.filter((row) => row.reviewStatus === "published").length, 251);
   assert.equal(news.filter((row) => row.reviewStatus === "pending").length, 60);
-  assert.equal(news.length, 306);
+  assert.equal(news.length, 311);
   const ids = new Set(news.map((row) => row.id));
   assert.equal(ids.size, news.length);
   const prepared = prepareImports(root);
@@ -6318,7 +6323,7 @@ test("Dec 11 2026 desk sweep publishes the Conway and Oakland deaths and three i
   const byId = new Map(news.map((row) => [row.id, row]));
 
   const oakland = byId.get("news-6b1e750812b554e9");
-  assert.equal(news[14].id, oakland.id);
+  assert.equal(news[19].id, oakland.id);
   assert.equal(oakland.reviewStatus, "published");
   assert.equal(oakland.verified, true);
   assert.equal(oakland.outcome, "killed");
@@ -6348,7 +6353,7 @@ test("Dec 11 2026 desk sweep publishes the Conway and Oakland deaths and three i
   );
 
   const hackett = byId.get("news-092200f440a7c873");
-  assert.equal(news[15].id, hackett.id);
+  assert.equal(news[20].id, hackett.id);
   assert.equal(hackett.reviewStatus, "published");
   assert.equal(hackett.verified, true);
   assert.equal(hackett.outcome, "killed");
@@ -6377,7 +6382,7 @@ test("Dec 11 2026 desk sweep publishes the Conway and Oakland deaths and three i
   );
 
   const hayward = byId.get("news-7291d94453fd15ac");
-  assert.equal(news[16].id, hayward.id);
+  assert.equal(news[21].id, hayward.id);
   assert.equal(hayward.reviewStatus, "published");
   assert.equal(hayward.verified, true);
   assert.equal(hayward.outcome, "serious_injury");
@@ -6399,7 +6404,7 @@ test("Dec 11 2026 desk sweep publishes the Conway and Oakland deaths and three i
   assert.notEqual(hayward.id, "news-5859fb548199f370");
 
   const elkhart = byId.get("news-4d3cb95b29d05cfb");
-  assert.equal(news[17].id, elkhart.id);
+  assert.equal(news[22].id, elkhart.id);
   assert.equal(elkhart.reviewStatus, "published");
   assert.equal(elkhart.verified, true);
   assert.equal(elkhart.outcome, "serious_injury");
@@ -6421,7 +6426,7 @@ test("Dec 11 2026 desk sweep publishes the Conway and Oakland deaths and three i
   assert.equal(elkhart.sourceName, "WNDU");
 
   const berkeley = byId.get("news-4b0084c30e6ddf1b");
-  assert.equal(news[18].id, berkeley.id);
+  assert.equal(news[23].id, berkeley.id);
   assert.equal(berkeley.reviewStatus, "published");
   assert.equal(berkeley.verified, true);
   assert.equal(berkeley.outcome, "serious_injury");
@@ -6445,9 +6450,9 @@ test("Dec 11 2026 desk sweep publishes the Conway and Oakland deaths and three i
   assert.equal(filed.filter((row) => row.reviewStatus === "published").length, 5);
   assert.ok(filed.every((row) => row.ingestSource === "news" && row.verified === true));
   assert.ok(filed.every((row) => row.datePrecision === "day" && row.locationPrecision === "town"));
-  assert.equal(news.filter((row) => row.reviewStatus === "published").length, 246);
+  assert.equal(news.filter((row) => row.reviewStatus === "published").length, 251);
   assert.equal(news.filter((row) => row.reviewStatus === "pending").length, 60);
-  assert.equal(news.length, 306);
+  assert.equal(news.length, 311);
   const ids = new Set(news.map((row) => row.id));
   assert.equal(ids.size, news.length);
   const prepared = prepareImports(root);
@@ -6464,7 +6469,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   const byId = new Map(news.map((row) => [row.id, row]));
 
   const vegas = byId.get("news-e71b82fc1ca72b0b");
-  assert.equal(news[0].id, vegas.id);
+  assert.equal(news[5].id, vegas.id);
   assert.equal(vegas.reviewStatus, "published");
   assert.equal(vegas.verified, true);
   assert.equal(vegas.outcome, "killed");
@@ -6487,7 +6492,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(vegas.sourceName, "FOX5 Las Vegas");
 
   const fortMyers = byId.get("news-858daa6eaccca70e");
-  assert.equal(news[1].id, fortMyers.id);
+  assert.equal(news[6].id, fortMyers.id);
   assert.equal(fortMyers.reviewStatus, "published");
   assert.equal(fortMyers.verified, true);
   assert.equal(fortMyers.outcome, "killed");
@@ -6503,7 +6508,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(fortMyers.sourceName, "WINK");
 
   const lanier = byId.get("news-0830b1d37ee646a0");
-  assert.equal(news[2].id, lanier.id);
+  assert.equal(news[7].id, lanier.id);
   assert.equal(lanier.reviewStatus, "published");
   assert.equal(lanier.verified, true);
   assert.equal(lanier.outcome, "killed");
@@ -6521,7 +6526,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(lanier.sourceName, "KESQ");
 
   const tulsa = byId.get("news-f2d93214e3ed89bd");
-  assert.equal(news[3].id, tulsa.id);
+  assert.equal(news[8].id, tulsa.id);
   assert.equal(tulsa.reviewStatus, "published");
   assert.equal(tulsa.outcome, "serious_injury");
   assert.equal(tulsa.severity, "critical");
@@ -6538,7 +6543,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(tulsa.sourceName, "KRMG");
 
   const montgomery = byId.get("news-2d1079b3978dff37");
-  assert.equal(news[4].id, montgomery.id);
+  assert.equal(news[9].id, montgomery.id);
   assert.equal(montgomery.reviewStatus, "published");
   assert.equal(montgomery.outcome, "serious_injury");
   assert.equal(montgomery.severity, "critical");
@@ -6551,7 +6556,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(montgomery.sourceName, "WSFA");
 
   const bridgeport = byId.get("news-11690823d85aa502");
-  assert.equal(news[5].id, bridgeport.id);
+  assert.equal(news[10].id, bridgeport.id);
   assert.equal(bridgeport.reviewStatus, "published");
   assert.equal(bridgeport.outcome, "serious_injury");
   assert.equal(bridgeport.severity, "moderate");
@@ -6564,7 +6569,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(bridgeport.sourceName, "Connecticut Post");
 
   const springfield = byId.get("news-bd5180788f72eeda");
-  assert.equal(news[6].id, springfield.id);
+  assert.equal(news[11].id, springfield.id);
   assert.equal(springfield.reviewStatus, "published");
   assert.equal(springfield.outcome, "serious_injury");
   assert.equal(springfield.severity, "high");
@@ -6578,7 +6583,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.notEqual(springfield.id, "news-721134ec4bd5cfae");
 
   const dublin = byId.get("news-346d01ab4757b574");
-  assert.equal(news[7].id, dublin.id);
+  assert.equal(news[12].id, dublin.id);
   assert.equal(dublin.reviewStatus, "published");
   assert.equal(dublin.injured, 2);
   assert.equal(dublin.fatalities, 0);
@@ -6592,7 +6597,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(dublin.sourceName, "Pleasanton Weekly");
 
   const arlington = byId.get("news-3d9fa58312c0ae2b");
-  assert.equal(news[8].id, arlington.id);
+  assert.equal(news[13].id, arlington.id);
   assert.equal(arlington.reviewStatus, "published");
   assert.equal(arlington.severity, "low");
   assert.equal(arlington.crashType, "right-hook");
@@ -6607,7 +6612,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.notEqual(arlington.id, "news-e38d3d84143dcb10");
 
   const nunez = byId.get("news-051b646752a227b2");
-  assert.equal(news[9].id, nunez.id);
+  assert.equal(news[14].id, nunez.id);
   assert.equal(nunez.reviewStatus, "published");
   assert.equal(nunez.outcome, "killed");
   assert.equal(nunez.victimName, "Robert Calvo Nunez");
@@ -6622,7 +6627,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(news.filter((row) => row.victimName === "Robert Calvo Nunez").length, 1);
 
   const lamproe = byId.get("news-190fb2ffe15a170d");
-  assert.equal(news[10].id, lamproe.id);
+  assert.equal(news[15].id, lamproe.id);
   assert.equal(lamproe.reviewStatus, "published");
   assert.equal(lamproe.outcome, "killed");
   assert.equal(lamproe.victimName, "Johney Lamproe");
@@ -6637,7 +6642,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(lamproe.sourceName, "Northwest Arkansas Democrat-Gazette");
 
   const seligman = byId.get("news-39b42549f60c3ba7");
-  assert.equal(news[11].id, seligman.id);
+  assert.equal(news[16].id, seligman.id);
   assert.equal(seligman.reviewStatus, "published");
   assert.equal(seligman.outcome, "killed");
   assert.equal(seligman.victimName, "Kevin Michael Lamere-O'Dell");
@@ -6652,7 +6657,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(seligman.sourceName, "AZFamily");
 
   const fallRiver = byId.get("news-d2737ed3cfae3a63");
-  assert.equal(news[12].id, fallRiver.id);
+  assert.equal(news[17].id, fallRiver.id);
   assert.equal(fallRiver.reviewStatus, "pending");
   assert.equal(fallRiver.verified, false);
   assert.equal(fallRiver.datePrecision, "published");
@@ -6664,7 +6669,7 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(fallRiver.sourceName, "WJAR");
 
   const oday = byId.get("news-65842c89a1561dc1");
-  assert.equal(news[13].id, oday.id);
+  assert.equal(news[18].id, oday.id);
   assert.equal(oday.reviewStatus, "pending");
   assert.equal(oday.verified, false);
   assert.equal(oday.victimName, "Ken O'Day");
@@ -6720,9 +6725,176 @@ test("Dec 12 2026 desk sweep publishes confirmed crashes and queues the undated 
   assert.equal(filed.filter((row) => row.reviewStatus === "published").length, 12);
   assert.equal(filed.filter((row) => row.reviewStatus === "pending").length, 2);
   assert.equal(filed.filter((row) => row.outcome === "killed").length, 6);
-  assert.equal(news.filter((row) => row.reviewStatus === "published").length, 246);
+  assert.equal(news.filter((row) => row.reviewStatus === "published").length, 251);
   assert.equal(news.filter((row) => row.reviewStatus === "pending").length, 60);
-  assert.equal(news.length, 306);
+  assert.equal(news.length, 311);
+  const ids = new Set(news.map((row) => row.id));
+  assert.equal(ids.size, news.length);
+  const prepared = prepareImports(root);
+  for (const row of filed) {
+    assert.ok(
+      prepared.news.some((item) => item.id === row.id),
+      row.id,
+    );
+  }
+});
+
+test("Dec 13 2026 desk sweep publishes five injuries and records the Milwaukee death", () => {
+  const news = JSON.parse(readFileSync(join(root, "data/crash-imports/news.json"), "utf8"));
+  const byId = new Map(news.map((row) => [row.id, row]));
+
+  const allegan = byId.get("news-f1598200a84c1872");
+  assert.equal(news[0].id, allegan.id);
+  assert.equal(allegan.reviewStatus, "published");
+  assert.equal(allegan.verified, true);
+  assert.equal(allegan.outcome, "serious_injury");
+  assert.equal(allegan.severity, "high");
+  assert.equal(allegan.fatalities, 0);
+  assert.equal(allegan.injured, 1);
+  assert.equal(allegan.victimName, null);
+  assert.equal(allegan.victimAgeBand, null);
+  assert.equal(allegan.driverStatus, "charged");
+  assert.equal(allegan.vehicleType, "car");
+  assert.equal(allegan.crashType, "other");
+  assert.equal(allegan.lighting, "dusk");
+  assert.equal(allegan.city, "Manlius Township");
+  assert.equal(allegan.stateCode, "MI");
+  assert.equal(allegan.region, "Midwest");
+  assert.equal(allegan.occurredOn, "2026-12-12");
+  assert.equal(allegan.latitude, 42.59436);
+  assert.equal(allegan.longitude, -86.08546);
+  assert.match(allegan.summary, /5:30 p\.m\./);
+  assert.match(allegan.summary, /124th Avenue/);
+  assert.match(allegan.summary, /not released/);
+  assert.match(allegan.context, /WHTC/);
+  assert.match(allegan.context, /Census Bureau/);
+  assert.equal(allegan.sourceName, "WWMT");
+
+  const cedar = byId.get("news-851b8a2f21f628e3");
+  assert.equal(news[1].id, cedar.id);
+  assert.equal(cedar.reviewStatus, "published");
+  assert.equal(cedar.verified, true);
+  assert.equal(cedar.outcome, "serious_injury");
+  assert.equal(cedar.severity, "high");
+  assert.equal(cedar.fatalities, 0);
+  assert.equal(cedar.injured, 1);
+  assert.equal(cedar.victimName, null);
+  assert.equal(cedar.victimAgeBand, "20\u201329");
+  assert.equal(cedar.driverStatus, "unknown");
+  assert.equal(cedar.vehicleType, "pickup");
+  assert.equal(cedar.crashType, "intersection");
+  assert.equal(cedar.lighting, "dusk");
+  assert.equal(cedar.city, "Cedar Rapids");
+  assert.equal(cedar.stateCode, "IA");
+  assert.equal(cedar.occurredOn, "2026-12-12");
+  assert.equal(cedar.latitude, 41.98211);
+  assert.equal(cedar.longitude, -91.65806);
+  assert.match(cedar.summary, /5 p\.m\./);
+  assert.match(cedar.summary, /25-year-old/);
+  assert.match(cedar.context, /Iowa Media Group/);
+  assert.equal(cedar.sourceName, "KCRG");
+
+  const davie = byId.get("news-f018d0f3f57dc8cf");
+  assert.equal(news[2].id, davie.id);
+  assert.equal(davie.reviewStatus, "published");
+  assert.equal(davie.verified, true);
+  assert.equal(davie.outcome, "serious_injury");
+  assert.equal(davie.severity, "critical");
+  assert.equal(davie.fatalities, 0);
+  assert.equal(davie.injured, 1);
+  assert.equal(davie.victimName, null);
+  assert.equal(davie.driverStatus, "at_scene");
+  assert.equal(davie.vehicleType, "car");
+  assert.equal(davie.lighting, "daylight");
+  assert.equal(davie.city, "Davie");
+  assert.equal(davie.stateCode, "FL");
+  assert.equal(davie.occurredOn, "2026-12-12");
+  assert.equal(davie.latitude, 26.08011);
+  assert.equal(davie.longitude, -80.32219);
+  assert.match(davie.summary, /8:10 a\.m\./);
+  assert.match(davie.summary, /3300 block/);
+  assert.match(davie.summary, /did not say how many/);
+  assert.match(davie.context, /trauma-alert patient/);
+  assert.equal(davie.sourceName, "South Florida Sun Sentinel");
+
+  const mason = byId.get("news-fa17ee0dcb50f3fe");
+  assert.equal(news[3].id, mason.id);
+  assert.equal(mason.reviewStatus, "published");
+  assert.equal(mason.verified, true);
+  assert.equal(mason.outcome, "serious_injury");
+  assert.equal(mason.severity, "high");
+  assert.equal(mason.fatalities, 0);
+  assert.equal(mason.injured, 1);
+  assert.equal(mason.victimName, "Justin Smith");
+  assert.equal(mason.victimAgeBand, "50\u201359");
+  assert.equal(mason.driverStatus, "at_scene");
+  assert.equal(mason.vehicleType, "Chevrolet Blazer");
+  assert.equal(mason.crashType, "intersection");
+  assert.equal(mason.lighting, "dark");
+  assert.equal(mason.policeReportId, "202600268748");
+  assert.equal(mason.city, "Mason City");
+  assert.equal(mason.stateCode, "IA");
+  assert.equal(mason.occurredOn, "2026-12-12");
+  assert.equal(mason.latitude, 43.14722);
+  assert.equal(mason.longitude, -93.20592);
+  assert.match(mason.summary, /1:15 a\.m\./);
+  assert.match(mason.summary, /Joshua Dahmes/);
+  assert.match(mason.context, /pedestrian/);
+  assert.equal(mason.sourceName, "KIMT");
+  assert.equal(news.filter((row) => row.victimName === "Justin Smith").length, 1);
+
+  const watab = byId.get("news-aacb7a0d63e99e85");
+  assert.equal(news[4].id, watab.id);
+  assert.equal(watab.reviewStatus, "published");
+  assert.equal(watab.verified, true);
+  assert.equal(watab.outcome, "serious_injury");
+  assert.equal(watab.severity, "moderate");
+  assert.equal(watab.fatalities, 0);
+  assert.equal(watab.injured, 1);
+  assert.equal(watab.victimName, "Wayne Haagenson");
+  assert.equal(watab.victimAgeBand, "20\u201329");
+  assert.equal(watab.driverStatus, "at_scene");
+  assert.equal(watab.vehicleType, "car");
+  assert.equal(watab.crashType, "intersection");
+  assert.equal(watab.lighting, "daylight");
+  assert.equal(watab.city, "Watab Township");
+  assert.equal(watab.stateCode, "MN");
+  assert.equal(watab.occurredOn, "2026-12-11");
+  assert.equal(watab.latitude, 45.6639);
+  assert.equal(watab.longitude, -94.17654);
+  assert.match(watab.summary, /e-bike/);
+  assert.match(watab.summary, /66th Street Northwest/);
+  assert.match(watab.context, /St\. Cloud Hospital/);
+  assert.equal(watab.sourceName, "WJON");
+  assert.equal(news.filter((row) => row.victimName === "Wayne Haagenson").length, 1);
+
+  const avery = byId.get("news-f467aadc81309e42");
+  assert.equal(avery.outcome, "killed");
+  assert.equal(avery.victimName, "Gregory Avery");
+  assert.equal(avery.occurredOn, "2026-12-07");
+  assert.equal(avery.city, "Milwaukee");
+  assert.match(avery.summary, /Neng Vang/);
+  assert.equal(news.filter((row) => row.victimName === "Gregory Avery").length, 1);
+  assert.equal(news.filter((row) => row.city === "Milwaukee" && row.occurredOn === "2026-12-07").length, 1);
+
+  assert.equal(news.filter((row) => row.city === "Las Vegas" && row.occurredOn === "2026-12-11").length, 1);
+  assert.equal(news.filter((row) => row.city === "Fort Myers" && row.occurredOn === "2026-12-11").length, 1);
+  assert.equal(news.filter((row) => row.victimName === "Benjamin Lanier").length, 1);
+  assert.equal(news.filter((row) => row.victimName === "Johney Lamproe").length, 1);
+  assert.equal(news.filter((row) => row.victimName === "Robert Calvo Nunez").length, 1);
+  assert.equal(news.filter((row) => row.victimName === "Josh Boxer").length, 1);
+  assert.equal(news.filter((row) => row.victimName === "Taryn Thomas").length, 1);
+  assert.equal(news.filter((row) => /Churn Creek Road/.test(row.summary)).length, 1);
+  assert.equal(news.filter((row) => /Beech Island|Sweetbrier|Oppenheimer/.test(JSON.stringify(row))).length, 0);
+
+  const filed = [allegan, cedar, davie, mason, watab];
+  assert.equal(filed.filter((row) => row.reviewStatus === "published").length, 5);
+  assert.equal(filed.filter((row) => row.outcome === "killed").length, 0);
+  assert.ok(filed.every((row) => row.ingestSource === "news" && row.verified === true));
+  assert.ok(filed.every((row) => row.datePrecision === "day" && row.locationPrecision === "town"));
+  assert.equal(news.filter((row) => row.reviewStatus === "published").length, 251);
+  assert.equal(news.filter((row) => row.reviewStatus === "pending").length, 60);
+  assert.equal(news.length, 311);
   const ids = new Set(news.map((row) => row.id));
   assert.equal(ids.size, news.length);
   const prepared = prepareImports(root);
